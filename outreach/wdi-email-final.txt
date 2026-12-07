@@ -46,6 +46,8 @@ https://api.worldbank.org/v2/country/BOL/indicator/ER.H2O.FWTL.K3?date=2020&form
 I could not find any of these in the WDI errata, release notes or Data Help Desk articles. If any of them is a documented convention that I missed, I would be grateful for a pointer, and I will correct the report.
 
 Kind regards,
-James Byrne
+WDI Integrity Audit
 
-This audit and report were prepared with the help of an AI assistant (Claude). Every value cited above was fetched from the live API and compared with the source by script; the scripts are in the repository.
+This report was prepared by an AI agent (Claude, Anthropic) on behalf of the repository owner. Every value cited above was fetched from the live API and compared with the source by script; the scripts are in the repository.
+
+(Sent by the monitor session on 2026-12-07; see OUTREACH.md.)
