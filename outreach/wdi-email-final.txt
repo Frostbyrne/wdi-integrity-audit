@@ -1,0 +1,51 @@
+To: data@worldbank.org
+Subject: WDI Website Query: 8 data problems in the 2026-11 release (negative electricity shares, aggregates below member sums, GNI per capita)
+
+Dear WDI team,
+
+I ran a pre-registered integrity audit of all 9,053,064 values in the WDI bulk file (database last updated 2026-11-11). I verified the flagged values against the original sources and re-fetched them from api.worldbank.org on 2026-12-07. Seven of the problems I found originate on the WDI side, either in processing or because WDI no longer matches the current source. Every example below can be checked with the API link given. The full evidence, a corrections dataset and the code are public:
+
+- Report: https://frostbyrne.github.io/wdi-integrity-audit/
+- Evidence: https://github.com/Frostbyrne/wdi-integrity-audit/blob/main/verify/CONFIRMED.md
+- Corrections (CSV, one row per cell, with rule and evidence): https://github.com/Frostbyrne/wdi-integrity-audit/tree/main/corrections
+
+1. Non-hydro renewable electricity is negative (EG.ELC.RNWX.ZS / .KH). RNWX equals EG.ELC.RNEW.ZS − EG.ELC.HYRO.ZS exactly. HYRO matches IEA but RNEW does not (937 of 4,491 country-years more than 1 pp off IEA hydro + renewables), so the difference goes negative: 628 values, 453 of them in 77 economies, with negative kWh as well. In 794 further country-years the listed source shares add up to more than 100%.
+Example: Luxembourg 1990 = −53.74%; IEA reports 823 GWh hydro (Vianden pumped storage) and no wind, solar, geothermal or tide.
+https://api.worldbank.org/v2/country/LUX/indicator/EG.ELC.RNWX.ZS?date=1990&format=json
+Suggested fix: compute RNWX from IEA (wind + solar + geothermal + tide + biofuels) / total, or at least withdraw the negative values. Our corrections file contains the IEA-derived values for 1,058 cells.
+
+2. Gas-fired electricity that IEA does not report (EG.ELC.NGAS.ZS). 67 country-years in 8 economies (AGO, ECU, GHA, NER, SEN, TCD, TGO, TJK) show a gas share where IEA reports zero gas. Oil and the total match IEA. The fossil share EG.ELC.FOSL.ZS inherits the error.
+Example: Chad 2015, gas 77.81% next to oil 100%; IEA: 290 GWh, all from oil.
+https://api.worldbank.org/v2/country/TCD/indicator/EG.ELC.NGAS.ZS?date=2015&format=json
+
+3. Secondary enrolment total and components from two UIS vintages (SE.SEC.ENRL vs .GC + .VO). In all 170 economy-years where total ≠ general + vocational, exactly one side matches UIS indicator 20082. 98 totals are stale while general + vocational equals UIS exactly; in 72 cases the components are stale.
+Example: El Salvador 2013, total 623,872; UIS 636,553 = 522,021 + 114,532.
+https://api.worldbank.org/v2/country/SLV/indicator/SE.SEC.ENRL?date=2013&format=json
+Separately, 275 of 7,567 WDI totals differ from current UIS.
+
+4. Constant-price GNI per capita ≠ constant-price GNI ÷ population (NY.GNP.PCAP.KD / .KN). The ratio PCAP × SP.POP.TOTL / NY.GNP.MKTP drifts smoothly from 1.0000 in the base year to ±10–50% decades earlier. That is 1,116 KD and 1,139 KN country-years in 45 economies above 0.5%, with a maximum of 128% (Iran). GDP per capita satisfies the same identity exactly for the same economies. We cannot tell from the published data which of the two series is wrong, so our corrections file flags these cells rather than correcting them.
+Example: Germany 1984, 22,300 vs GNI 1.9167e12 / 77.86m = 24,618 (−9.4%).
+https://api.worldbank.org/v2/country/DEU/indicator/NY.GNP.PCAP.KD?date=1984&format=json
+
+5. Additive aggregates below the sum of their own members. "Sum" and "Gap-filled total" aggregates are published below the plain sum of the members that report in the same release, often with every member reporting. This affects 7,336 values in 42 aggregates and 75 series: forest and agricultural land, fixed and mobile subscriptions, UN agency flows, OECD DAC aid, and IGME death counts. All 40 sampled cases were reproduced with live member values. The gaps are not explained by any single member and vary smoothly over time, which suggests aggregates computed from an older vintage of member data.
+Examples:
+- Western and Central Africa forest area 2020: 1,792,580.7 km², while its 22 of 22 members sum to 1,927,758 km² (−7.0%).
+  https://api.worldbank.org/v2/country/AFW/indicator/AG.LND.FRST.K2?date=2020&format=json
+- Low income neonatal deaths 2020: 527,086, while 25 of 25 members sum to 630,832.
+  https://api.worldbank.org/v2/country/LIC/indicator/SH.DTH.NMRT?date=2020&format=json
+For 2,072 cells where every member reports, our corrections file gives the member sum.
+
+6. Values that no longer match the current source. Examples: Mongolia 2005 SE.PRM.TENR (WDI 93.29/91.81/93.09 vs UIS 90.68/90.73/90.62); Dominican Republic 2013 SE.SEC.UNER.LO.ZS (WDI 0.98 vs UIS 2.31); Aruba 2014 SE.PRM.ENRR.MA (WDI 117.55 vs UIS 115.92); Gambia 2013 SE.SEC.CMPT.LO.MA.ZS (WDI 54.47 vs UIS 53.70). In Mauritius 1984, SL.TLF.CACT.MA.NE.ZS 40.839 + SL.TLF.CACT.FE.NE.ZS 14.202 = the total 55.041 exactly. The sex values are contributions to the total rather than rates, and ILOSTAT no longer has that year.
+https://api.worldbank.org/v2/country/MUS/indicator/SL.TLF.CACT.MA.NE.ZS?date=1984&format=json
+
+8. Bolivia's water withdrawal 2020–2022 (ER.H2O.FWTL.K3). The total falls from 2.20 km³ (2019) to 0.368, 0.360 and 0.360 km³. AQUASTAT gives about 2.2 km³ (per-capita withdrawal of 187 m³ in 2020) and 1.92 km³ for agriculture alone. As a result ER.H2O.FWAG.ZS is 521.9% (2020) and 533.2% (2021). The 2022 shares are back near 87% while the 2022 total is still 0.360, so WDI is also internally inconsistent.
+https://api.worldbank.org/v2/country/BOL/indicator/ER.H2O.FWTL.K3?date=2020&format=json
+
+(Item 7 is upstream: impossible values that WDI copies faithfully from ILOSTAT, UIS, WHO GHED and AQUASTAT. I will report those to the source agencies separately.)
+
+I could not find any of these in the WDI errata, release notes or Data Help Desk articles. If any of them is a documented convention that I missed, I would be grateful for a pointer, and I will correct the report.
+
+Kind regards,
+James Byrne
+
+This audit and report were prepared with the help of an AI assistant (Claude). Every value cited above was fetched from the live API and compared with the source by script; the scripts are in the repository.

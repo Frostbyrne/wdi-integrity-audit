@@ -1,5 +1,7 @@
 # Outreach drafts (NOT SENT)
 
+**2026-12-07, status:** the repo, Pages report and release v1.0.0 are public, so every link resolves. Sending #1 from the user's Gmail was **blocked by the Claude Code permission check** ("Unsanctioned Communication"). It was not retried or routed through another session, so it needs the user's decision: send it themselves, or add a permission rule for Gmail send. The final text, with a mandatory AI disclosure and an RC4 sentence saying which series is wrong is undetermined, is in `outreach/wdi-email-final.txt`. Drafts #2–#5 are on hold: AQUASTAT (#5) values came from the OWID mirror and need confirming in FAO's own portal first; the WHO GHED channel (#4) is unverified.
+
 Status: drafts only, to be reviewed before sending. Send them after the repository and the Pages site are public, so every link resolves.
 Channels are taken from `verify/CONFIRMED.md` ("Reporting channels").
 
