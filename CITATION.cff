@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this audit or its corrections dataset, please cite it as below."
+title: "WDI Integrity Audit: errors in the World Bank's World Development Indicators"
+type: dataset
+authors:
+  - family-names: Byrne
+    given-names: James
+repository-code: "https://github.com/Frostbyrne/wdi-integrity-audit"
+url: "https://frostbyrne.github.io/wdi-integrity-audit/"
+abstract: "A pre-registered, reproducible integrity audit of all 9,053,064 values in the World Development Indicators (release 2026-11-11): 8 confirmed root causes attributed to WDI processing or the upstream source, verified against IEA, UNESCO UIS, ILOSTAT, WHO GHED and FAO AQUASTAT, with a machine-readable corrections dataset."
+keywords:
+  - World Development Indicators
+  - World Bank
+  - data quality
+  - official statistics
+  - audit
+version: "1.0.0"
+date-released: "2026-12-07"

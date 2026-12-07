@@ -1,0 +1,46 @@
+# Example link check, checked 2026-12-07 at 17:25 UTC
+# For each card: live API value vs the audited snapshot (release 2026-11-11) and the value cited on the page.
+# status: OK = live value equals the snapshot value (relative 1e-9) and rounds to the cited value.
+
+RC1  OK  LUX EG.ELC.RNWX.ZS 1990
+    api : https://api.worldbank.org/v2/country/LUX/indicator/EG.ELC.RNWX.ZS?date=1990&format=json  HTTP 200
+    live value -53.7400145243283; snapshot -53.74001452432825; cited -53.74
+    web : https://data.worldbank.org/indicator/EG.ELC.RNWX.ZS?locations=LU  HTTP 403
+
+RC2  OK  TCD EG.ELC.NGAS.ZS 2015
+    api : https://api.worldbank.org/v2/country/TCD/indicator/EG.ELC.NGAS.ZS?date=2015&format=json  HTTP 200
+    live value 77.8068965517241; snapshot 77.80689655172414; cited 77.81
+    web : https://data.worldbank.org/indicator/EG.ELC.NGAS.ZS?locations=TD  HTTP 403
+
+RC3  OK  SLV SE.SEC.ENRL 2013
+    api : https://api.worldbank.org/v2/country/SLV/indicator/SE.SEC.ENRL?date=2013&format=json  HTTP 200
+    live value 623872; snapshot 623872.0; cited 623872
+    web : https://data.worldbank.org/indicator/SE.SEC.ENRL?locations=SV  HTTP 403
+
+RC4  OK  DEU NY.GNP.PCAP.KD 1984
+    api : https://api.worldbank.org/v2/country/DEU/indicator/NY.GNP.PCAP.KD?date=1984&format=json  HTTP 200
+    live value 22299.6261290665; snapshot 22299.626129066528; cited 22299.63
+    web : https://data.worldbank.org/indicator/NY.GNP.PCAP.KD?locations=DE  HTTP 403
+
+RC5  OK  AFW AG.LND.FRST.K2 2020
+    api : https://api.worldbank.org/v2/country/AFW/indicator/AG.LND.FRST.K2?date=2020&format=json  HTTP 200
+    live value 1792580.7; snapshot 1792580.7; cited 1792580.7
+    web : https://data.worldbank.org/indicator/AG.LND.FRST.K2?locations=ZI  HTTP 403
+
+RC6  OK  MUS SL.TLF.CACT.MA.NE.ZS 1984
+    api : https://api.worldbank.org/v2/country/MUS/indicator/SL.TLF.CACT.MA.NE.ZS?date=1984&format=json  HTTP 200
+    live value 40.839; snapshot 40.839; cited 40.839
+    web : https://data.worldbank.org/indicator/SL.TLF.CACT.MA.NE.ZS?locations=MU  HTTP 403
+
+RC7  OK  PRY SL.UEM.TOTL.NE.ZS 1993
+    api : https://api.worldbank.org/v2/country/PRY/indicator/SL.UEM.TOTL.NE.ZS?date=1993&format=json  HTTP 200
+    live value 5.062; snapshot 5.062; cited 5.062
+    web : https://data.worldbank.org/indicator/SL.UEM.TOTL.NE.ZS?locations=PY  HTTP 403
+
+RC8  OK  BOL ER.H2O.FWTL.K3 2020
+    api : https://api.worldbank.org/v2/country/BOL/indicator/ER.H2O.FWTL.K3?date=2020&format=json  HTTP 200
+    live value 0.367866474; snapshot 0.367866474; cited 0.367866
+    web : https://data.worldbank.org/indicator/ER.H2O.FWTL.K3?locations=BO  HTTP 403
+
+8 of 8 example API links return the cited value.
+data.worldbank.org pages answer HTTP 403 to scripted requests (bot protection), so the web links were only checked for well-formed URLs (codes from data/series.csv, ISO2 codes from data/countries.csv).

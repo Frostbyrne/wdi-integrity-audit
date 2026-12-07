@@ -3,3 +3,8 @@ data/*.parquet
 .venv/
 __pycache__/
 *.pyc
+# API response cache and large intermediate evidence (small CSV exports are committed: verify/export_evidence.py)
+verify/cache/
+verify/*.parquet
+# local corrected copies
+*_corrected.parquet

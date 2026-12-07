@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WDI Integrity Audit: errors in the World Bank's World Development Indicators</title>
+<meta name="description" content="A reproducible integrity audit of all 9,053,064 values in the World Bank's World Development Indicators (release 2026-11). 8 confirmed root causes, attributed to WDI or the upstream source, with a machine-readable corrections dataset.">
+<style>
+.viz-root{color-scheme:light;--surface-1:#fcfcfb;--surface-2:#f3f2ef;--border:#e2e1dc;--text-primary:#0b0b0b;--text-secondary:#52514e;--text-muted:#77766f;--good:#0ca30c;--warning:#fab219;--serious:#ec835a;--critical:#d03b3b;--link:#1c5cab}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-1:#1a1a19;--surface-2:#242422;--border:#383835;--text-primary:#f0efec;--text-secondary:#c3c2b7;--text-muted:#9a998f;--link:#86b6ef}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-1:#1a1a19;--surface-2:#242422;--border:#383835;--text-primary:#f0efec;--text-secondary:#c3c2b7;--text-muted:#9a998f;--link:#86b6ef}
+*{box-sizing:border-box}body{margin:0}
+.viz-root{background:var(--surface-1);color:var(--text-primary);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:1000px;margin:0 auto;padding:32px 20px 80px}
+a{color:var(--link)}h1{font-size:2rem;line-height:1.2;margin:.2em 0 .4em}
+h2{font-size:1.35rem;margin:2.2em 0 .6em;padding-top:.6em;border-top:1px solid var(--border)}
+h3{font-size:1.05rem;margin:0 0 .3em}
+.lede{font-size:1.12rem;color:var(--text-secondary)}
+.kicker{color:var(--text-muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:24px 0}
+.tile{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.tile .n{font-size:1.9rem;font-weight:650;line-height:1.1}.tile .l{color:var(--text-secondary);font-size:.9rem}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:12px 0;background:var(--surface-2)}
+.card p{margin:.35em 0}.meta{color:var(--text-muted);font-size:.85rem}
+.sev{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;margin-right:6px}
+.sev i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.attr{display:inline-block;font-size:.75rem;font-weight:600;border:1px solid var(--border);border-radius:999px;padding:0 8px;margin-left:6px;color:var(--text-secondary);vertical-align:middle}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:.6em 0}
+th,td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{color:var(--text-secondary);font-weight:600}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+code{font-size:.85em;background:var(--surface-2);padding:1px 4px;border-radius:4px}
+pre{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:12px;overflow:auto;font-size:.82rem}
+.small{font-size:.85rem}.muted{color:var(--text-muted)}
+</style>
+</head>
+<body><div class="viz-root"><main>
+<div class="kicker">Open data audit · World Bank World Development Indicators · December 2026</div>
+<h1>We checked all 9 million values in the World Development Indicators</h1>
+<p class="lede">The World Bank's <a href="https://datatopics.worldbank.org/world-development-indicators/">World Development Indicators</a> (WDI) are among the most widely used development statistics: they feed research, rankings, dashboards and textbooks. We ran a <b>pre-registered</b> set of consistency checks over <b>9,053,064 published values</b> (1,498 series × 217 economies and 48 regional and income aggregates, release of 2026-11-11). We then <b>verified a seeded random sample by hand</b> and compared whole series against the original sources (IEA, UNESCO UIS, ILOSTAT, WHO, FAO AQUASTAT). We found <b>8 confirmed root causes</b>. Examples: negative electricity production, regional totals smaller than the sum of their own members, per-capita GNI that does not equal GNI divided by population, and a country's water use understated six-fold. Each is attributed either to WDI processing or to the upstream source. A machine-readable <b>corrections dataset</b> covers <b>/*__NCELLS__*/ cells</b>.</p>
+<div class="tiles">
+/*__TILES__*/
+</div>
+<h2>Confirmed problems</h2>
+<p class="small muted">Each card is one root cause. <b>WDI</b> = the error arises in WDI processing, or WDI disagrees with the current source. <b>UPSTREAM</b> = the impossible value is already in the source agency's own data. Severity: <b>HIGH</b> = impossible or grossly wrong published values; <b>MEDIUM</b> = wrong values of limited size or scope. Every example link was fetched from the live API on /*__CHECKDATE__*/ and returned the cited value (<a href="link_check.txt">link_check.txt</a>).</p>
+<div id="cards"></div>
+<h2>How we did it</h2>
+<ol>
+<li><b>Snapshot.</b> The WDI bulk CSV (<code>WDI_CSV.zip</code>, database last updated 2026-11-11, downloaded 2026-12-07, sha256 recorded in <a href="/*__REPO__*//blob/main/data/SNAPSHOT.md">SNAPSHOT.md</a>), plus series metadata and aggregate membership from API v2.</li>
+<li><b>Pre-registered checks</b> (<a href="/*__REPO__*//blob/main/CHECKS.md">CHECKS.md</a>, written before downloading the data): A domain (shares in [0, 100], counts ≥ 0), B exact identities (sex additivity, shares summing to 100, per-capita = total / population, count = share × total, total between male and female), C aggregates (additive aggregates ≥ member sum, averages within the member range), D time series (10ⁿ jumps, frozen values). The series lists were built from <b>metadata only</b> (<a href="/*__REPO__*//blob/main/checks/LISTS.md">LISTS.md</a>). Tolerances are precision-aware; post-hoc additions are labelled.</li>
+<li><b>Live re-check</b> of flags through <code>api.worldbank.org/v2</code>.</li>
+<li><b>Independent verification</b> of a seeded random sample: 310 verdicts, 74 of them with an original-source value. Full-coverage comparisons: every WDI electricity share against IEA (5,190 country-years), every <code>SE.SEC.ENRL</code> value against UIS (7,567), and every sampled C1 aggregate re-fetched live with live member values.</li>
+<li><b>Corrections.</b> Mechanical or source-derived fixes only. <code>apply_corrections.py</code> changes only cells whose current value still equals the audited value, and is idempotent. Checks were re-run on the corrected data (<a href="/*__REPO__*//blob/main/corrections/SUMMARY.md">SUMMARY.md</a>).</li>
+</ol>
+<h3>Precision per check (hand-verified sample)</h3>
+<p class="small muted">Precision = true errors / (true + false positives); uncertain verdicts excluded (the stricter figure counts them as false). Population = flags above the precision floor not annotated as a documented convention. <b>Several checks have low precision and are not evidence of errors on their own</b>; they are named below.</p>
+<table><thead><tr><th>Check</th><th>Class</th><th class="num">Population</th><th class="num">Sampled</th><th class="num">True</th><th class="num">False</th><th class="num">Uncertain</th><th class="num">Precision</th><th class="num">Strict</th></tr></thead><tbody id="prec"></tbody></table>
+<ul class="small">
+/*__LOWPREC__*/
+</ul>
+<h3>Not errors (convention families our checks caught and we rejected)</h3>
+<ul class="small">
+<li><b>Aggregate coverage mismatch</b> (B1, B2, B4, B5 aggregates): totals and components are aggregated separately over different reporting members (Help Desk article 198549). Example: ECA 1965 has land area for 2 of 18 members.</li>
+<li><b>Rounding</b>: tiny sex prevalences (GBR wasting 0.4 vs 0.3/0.3), 1-decimal ILO values, health-financing sums at 99.99, aggregates published at 4 significant figures.</li>
+<li><b>Unknown-sex victims</b>: UNODC homicide totals include victims of unknown sex.</li>
+<li><b>Ratio aggregates</b>: gender parity index aggregates are ratios of aggregates and need not lie in the member range.</li>
+<li><b>Frozen values as source practice</b> (D2): JMP flat extrapolation, IDMC unchanged stocks, round-number FAO/WTO/ICAO estimates, WPP constant migration assumptions.</li>
+<li><b>Jumps in small or volatile flows</b> (D1): bilateral aid, FDI, small trade shares, current account (9 of 10 sampled uncertain, plausibly real).</li>
+<li><b>Different age scopes</b> (marked uncertain, not errors): ITU internet users by sex (Qatar, Slovakia), UK homicide by sex.</li>
+<li><b>IDA/IBRD regional totals</b> (TEA, TEC, TLA, TMN, TSA, TSS): no published membership, so not checkable.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+/*__LIMITS__*/
+</ul>
+<h2>Reproduce</h2>
+<pre>git clone /*__REPO__*/ && cd wdi-integrity-audit
+python3 -m venv .venv && .venv/bin/pip install pandas pyarrow requests
+mkdir -p data/raw && curl -L -o data/raw/WDI_CSV.zip https://databank.worldbank.org/data/download/WDI_CSV.zip
+.venv/bin/python -I scripts/convert.py data/raw/WDI_CSV.zip data/    # -> data/wdi.parquet (compare sha256 in SNAPSHOT.md)
+.venv/bin/python -I scripts/fetch_membership.py data/
+.venv/bin/python -I scripts/build_lists.py                            # series lists from metadata only
+.venv/bin/python -I checks/run_checks.py                              # -> out/flags.parquet, out/flags_summary.csv
+.venv/bin/python -I corrections/build_corrections.py                  # uses the committed CSV evidence in verify/
+.venv/bin/python -I corrections/apply_corrections.py data/wdi.parquet data/wdi_corrected.parquet</pre>
+<p class="small muted">The bulk file is replaced at each WDI release; a later download will not match the audited snapshot byte for byte. The verification scripts in <code>verify/</code> query live APIs and cache responses locally.</p>
+<p class="small muted">Code MIT; outputs CC-BY-4.0. WDI data © World Bank, licensed CC-BY-4.0. Independent audit, not affiliated with the World Bank. Source: <a href="/*__REPO__*/">/*__REPO__*/</a>. Rebuttals and corrections are welcome as issues.</p>
+</main></div>
+<script>
+const C=/*__CARDS__*/[];const P=/*__PREC__*/[];
+const SEV={HIGH:"var(--critical)",MEDIUM:"var(--serious)"};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.getElementById("cards").innerHTML=C.map(c=>`<div class="card" id="${c.id}"><h3><span class="sev"><i style="background:${SEV[c.sev]}"></i>${c.sev}</span>${c.id}. ${esc(c.title)}<span class="attr">${esc(c.attr)}</span></h3><p>${c.what}</p><p><b>Example.</b> ${c.example} <a href="${esc(c.api)}">live API</a> · <a href="${esc(c.web)}">data.worldbank.org</a></p><p class="meta">Extent: ${esc(c.extent)}</p><p class="meta">Fix: ${esc(c.fix)}</p></div>`).join("");
+document.getElementById("prec").innerHTML=P.map(p=>`<tr><td>${p.check}</td><td>${p.cls}</td><td class="num">${p.pop}</td><td class="num">${p.n}</td><td class="num">${p.t}</td><td class="num">${p.f}</td><td class="num">${p.u}</td><td class="num">${p.prec}</td><td class="num">${p.strict}</td></tr>`).join("");
+</script>
+</body></html>

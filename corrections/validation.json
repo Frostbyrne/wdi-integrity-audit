@@ -1,0 +1,263 @@
+{
+ "snapshot_release": "2026-11-11",
+ "counts": {
+  "RC1": {
+   "flag": 497,
+   "replace": 2116,
+   "withdraw": 350
+  },
+  "RC2": {
+   "flag": 43,
+   "replace": 0,
+   "withdraw": 67
+  },
+  "RC3": {
+   "flag": 177,
+   "replace": 189,
+   "withdraw": 0
+  },
+  "RC4": {
+   "flag": 2696,
+   "replace": 0,
+   "withdraw": 0
+  },
+  "RC5": {
+   "flag": 5264,
+   "replace": 2072,
+   "withdraw": 0
+  },
+  "RC6": {
+   "flag": 18,
+   "replace": 0,
+   "withdraw": 0
+  },
+  "RC7": {
+   "flag": 43,
+   "replace": 0,
+   "withdraw": 0
+  },
+  "RC8": {
+   "flag": 9,
+   "replace": 0,
+   "withdraw": 0
+  }
+ },
+ "rules": {
+  "RC1": "RNWX.ZS := IEA (wind + solar PV + solar thermal + geothermal + tide + biofuels) / total generation x 100 where WDI is negative, more than 1 pp below that, or more than 1 pp above it plus the whole IEA waste share; RNWX.KH := the same IEA generation in kWh. WDI values within [IEA - 1 pp, IEA + waste + 1 pp] may include renewable waste (definition) and are flagged, not replaced. Negative values without an IEA value (all aggregates) are withdrawn. Cells whose listed source shares still sum to > 100 (B2) are flagged.",
+  "RC2": "NGAS.ZS withdrawn where WDI reports > 1 pp of gas-fired generation and IEA reports none; FOSL.ZS for the same country-year flagged (it includes the phantom gas).",
+  "RC3": "Where exactly one side of SE.SEC.ENRL = GC + VO matches UIS indicator 20082: if GC + VO = UIS, total := GC + VO; if total = UIS, VO := round(total x UIS GTVP.2T3.V / 100) and GC := total - VO. WDI totals that differ from UIS with no component evidence are flagged.",
+  "RC4": "Economies only: FLAG NY.GNP.PCAP.KD/.KN where it deviates from NY.GNP.MKTP.KD/.KN / SP.POP.TOTL by > 0.5% while GDP per capita satisfies the same identity (control) and no documented coverage convention applies; the identity-implied value is given in evidence. Not replaced: an independent plausibility test (GNI/GDP per capita vs current-price GNI/GDP) does not establish which series is wrong. Aggregate flags (UNCERTAIN in verification) are flagged.",
+  "RC5": "C1 flags (aggregate below the sum of its reporting members; above precision floor, not a documented convention, IP.JRN.ARTC.SC excluded as uncertain). Where every member reports and the series is aggregated by \"Sum\" (non-negative series only, as in C1), aggregate := member sum. Otherwise flagged as a lower-bound violation (including \"Gap-filled total\" series, whose imputation rule is not public).",
+  "RC6": "Flag: WDI value differs from the current source (UIS/ILOSTAT); refresh from source. Sampled confirmations only.",
+  "RC7": "Flag: the impossible value is already in the source agency's data (UPSTREAM); report to the source.",
+  "RC8": "Flag: Bolivia ER.H2O.FWTL.K3 2020-2022 (~0.36 km3) is ~6x below AQUASTAT (~2.2 km3); the 2020-2021 sector shares computed on it are flagged too. The AQUASTAT-implied value is cited in evidence; no replacement (AQUASTAT accessed via the OWID mirror only)."
+ },
+ "apply": {
+  "first_run": {
+   "flag/flag": 8747,
+   "replace/applied": 4377,
+   "withdraw/applied": 417
+  },
+  "second_run": {
+   "flag/flag": 8747,
+   "replace/already_applied": 4377,
+   "withdraw/already_applied": 417
+  },
+  "idempotent_on_audited_data": true
+ },
+ "checks_before_after": {
+  "A1": {
+   "before": {
+    "economies": 454,
+    "aggregates": 171,
+    "by": {
+     "EG.ELC.RNWX.ZS": {
+      "economies": 423,
+      "aggregates": 171
+     },
+     "ER.H2O.FWAG.ZS": {
+      "economies": 4,
+      "aggregates": 0
+     },
+     "ER.H2O.FWDM.ZS": {
+      "economies": 27,
+      "aggregates": 0
+     }
+    }
+   },
+   "after": {
+    "economies": 31,
+    "aggregates": 0,
+    "by": {
+     "EG.ELC.RNWX.ZS": {
+      "economies": 0,
+      "aggregates": 0
+     },
+     "ER.H2O.FWAG.ZS": {
+      "economies": 4,
+      "aggregates": 0
+     },
+     "ER.H2O.FWDM.ZS": {
+      "economies": 27,
+      "aggregates": 0
+     }
+    }
+   }
+  },
+  "B1 sec_pupils": {
+   "before": {
+    "economies": 170,
+    "aggregates": 2059
+   },
+   "after": {
+    "economies": 0,
+    "aggregates": 2048
+   }
+  },
+  "B2 elec": {
+   "before": {
+    "economies": 485,
+    "aggregates": 909,
+    "by": {
+     "elec_sources": {
+      "economies": 485,
+      "aggregates": 309
+     },
+     "elec_fossil": {
+      "economies": 0,
+      "aggregates": 600
+     }
+    }
+   },
+   "after": {
+    "economies": 59,
+    "aggregates": 909,
+    "by": {
+     "elec_sources": {
+      "economies": 59,
+      "aggregates": 309
+     },
+     "elec_fossil": {
+      "economies": 0,
+      "aggregates": 600
+     }
+    }
+   }
+  },
+  "B3 GNI/GDP const": {
+   "before": {
+    "economies": 2737,
+    "aggregates": 441,
+    "by": {
+     "NY.GDP.PCAP.KD": {
+      "economies": 241,
+      "aggregates": 0
+     },
+     "NY.GDP.PCAP.KN": {
+      "economies": 241,
+      "aggregates": 0
+     },
+     "NY.GNP.PCAP.KD": {
+      "economies": 1116,
+      "aggregates": 441
+     },
+     "NY.GNP.PCAP.KN": {
+      "economies": 1139,
+      "aggregates": 0
+     }
+    }
+   },
+   "after": {
+    "economies": 2737,
+    "aggregates": 441,
+    "by": {
+     "NY.GDP.PCAP.KD": {
+      "economies": 241,
+      "aggregates": 0
+     },
+     "NY.GDP.PCAP.KN": {
+      "economies": 241,
+      "aggregates": 0
+     },
+     "NY.GNP.PCAP.KD": {
+      "economies": 1116,
+      "aggregates": 441
+     },
+     "NY.GNP.PCAP.KN": {
+      "economies": 1139,
+      "aggregates": 0
+     }
+    }
+   }
+  },
+  "C1 RC5 series": {
+   "before": {
+    "economies": 0,
+    "aggregates": 7951
+   },
+   "after": {
+    "economies": 0,
+    "aggregates": 5878
+   }
+  }
+ },
+ "checks_note": "Checks re-run with checks/run_checks.py functions on the series involved, before and after apply_corrections; counts above the post-hoc precision floor (A1/B1/B2/C1), no convention annotation. Withdrawn cells drop out of identities that need them.",
+ "source_comparisons": {
+  "RC1": {
+   "replaced_share_cells": 1058,
+   "max_abs_diff_corrected_vs_IEA_pp": 0.0,
+   "note": "corrected = IEA by construction; the independent signals are B2 before/after and the HYRO agreement below",
+   "published_mean_abs_diff_vs_IEA_pp": 5.947461743504018,
+   "replaced_cells_where_WDI_hydro_within_1pp_of_IEA": 1058,
+   "replaced_cells_where_WDI_total_basis_differs (hydro > 1pp off)": 0,
+   "not_replaced_economy_cells_within_1pp_of_IEA": 3420
+  },
+  "RC2": {
+   "withdrawn_gas_cells": 67,
+   "flagged_FOSL_cells": 43,
+   "FOSL_minus_IEA_fossil_pp_median": 6.825938566552903,
+   "FOSL_minus_(COAL+PETR)_equals_phantom_gas_cells": 43
+  },
+  "RC3": {
+   "replaced_totals": 98,
+   "max_abs_diff_total_vs_UIS": 0.0,
+   "replaced_component_cells": 91,
+   "country_years_corrected": 170,
+   "after: max |GC + VO - total| over corrected country-years": 0.0,
+   "after: max |total - UIS 20082|": 0.0009374999935971573
+  },
+  "RC4": {
+   "replaced": 0,
+   "flagged_identity_violation_with_implied_value": 1858,
+   "flagged_GDP_control_failed": 38,
+   "flagged_coverage_convention": 359,
+   "plausibility_GNIpc/GDPpc_vs_current_price_GNI/GDP": {
+    "n": 1858,
+    "median_abs_gap_published": 0.035192533320271335,
+    "median_abs_gap_corrected": 0.029759543090832896,
+    "share_cells_closer_after_correction": 0.5479009687836384
+   },
+   "note": "constant-price GNI/GDP per-capita ratio compared with the current-price GNI/GDP ratio (net primary income share), an independent plausibility check; it is not a source value"
+  },
+  "RC5": {
+   "replaced": 2072,
+   "sampled_live_rechecks_with_replacement": 12,
+   "max_rel_diff_corrected_vs_live_member_sum": 1.1257429939614696e-16,
+   "note": "live member sums fetched from api.worldbank.org on 2026-12-07 (verify/c1_live.csv)"
+  },
+  "RC8": {
+   "BOL 2020": {
+    "WDI_km3": 0.367866474,
+    "AQUASTAT_implied_km3": 2.2091418209138296
+   },
+   "BOL 2021": {
+    "WDI_km3": 0.360085791,
+    "AQUASTAT_implied_km3": 2.2049101335648005
+   },
+   "BOL 2022": {
+    "WDI_km3": 0.360085791,
+    "AQUASTAT_implied_km3": 2.20491006393672
+   }
+  }
+ }
+}

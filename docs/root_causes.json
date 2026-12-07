@@ -1,0 +1,143 @@
+{
+ "release": "2026-11-11",
+ "repo": "https://github.com/Frostbyrne/wdi-integrity-audit",
+ "pages": "https://frostbyrne.github.io/wdi-integrity-audit/",
+ "root_causes": [
+  {
+   "id": "RC1",
+   "sev": "HIGH",
+   "attr": "WDI",
+   "title": "Non-hydro renewable electricity derived by subtracting mismatched inputs",
+   "extent": "628 negative values (453 in 77 economies, the rest aggregates); 794 country-years whose listed shares exceed 100%; 999 country-years in 97 economies more than 1 pp from IEA.",
+   "fix": "Recompute from IEA (wind + solar + geothermal + tide + biofuels) / total; withdraw negative aggregates. Corrections dataset: 2,116 replace, 350 withdraw, 497 flag.",
+   "api": "https://api.worldbank.org/v2/country/LUX/indicator/EG.ELC.RNWX.ZS?date=1990&format=json",
+   "web": "https://data.worldbank.org/indicator/EG.ELC.RNWX.ZS?locations=LU",
+   "snapshot_value": -53.74001452432825,
+   "example_cell": {
+    "country": "LUX",
+    "series": "EG.ELC.RNWX.ZS",
+    "year": 1990,
+    "cited": -53.74
+   }
+  },
+  {
+   "id": "RC2",
+   "sev": "HIGH",
+   "attr": "WDI vs source",
+   "title": "Gas-fired electricity that IEA does not report",
+   "extent": "67 country-years in 8 economies (AGO, ECU, GHA, NER, SEN, TCD, TGO, TJK).",
+   "fix": "Withdraw the gas share (IEA: 0); flag the dependent fossil share. Corrections dataset: 67 withdraw, 43 flag.",
+   "api": "https://api.worldbank.org/v2/country/TCD/indicator/EG.ELC.NGAS.ZS?date=2015&format=json",
+   "web": "https://data.worldbank.org/indicator/EG.ELC.NGAS.ZS?locations=TD",
+   "snapshot_value": 77.80689655172414,
+   "example_cell": {
+    "country": "TCD",
+    "series": "EG.ELC.NGAS.ZS",
+    "year": 2015,
+    "cited": 77.81
+   }
+  },
+  {
+   "id": "RC3",
+   "sev": "MEDIUM",
+   "attr": "WDI",
+   "title": "Secondary enrolment total and its components from two different UIS vintages",
+   "extent": "170 economy cells in 51 economies; data-wide 275 of 7,567 WDI totals (44 economies) differ from current UIS.",
+   "fix": "Total := general + vocational where that equals UIS; otherwise components from the UIS vocational share. Corrections dataset: 189 replace, 177 flag.",
+   "api": "https://api.worldbank.org/v2/country/SLV/indicator/SE.SEC.ENRL?date=2013&format=json",
+   "web": "https://data.worldbank.org/indicator/SE.SEC.ENRL?locations=SV",
+   "snapshot_value": 623872.0,
+   "example_cell": {
+    "country": "SLV",
+    "series": "SE.SEC.ENRL",
+    "year": 2013,
+    "cited": 623872
+   }
+  },
+  {
+   "id": "RC4",
+   "sev": "HIGH",
+   "attr": "WDI",
+   "title": "Constant-price GNI per capita ≠ constant-price GNI ÷ population",
+   "extent": "1,116 KD and 1,139 KN country-years off by more than 0.5% in 45 economies; maximum 128% (Iran).",
+   "fix": "Flagged with the identity-implied value. Not replaced, because which series is wrong is undetermined: only 55% of implied values move closer to an independent current-price benchmark. Corrections dataset: 2,696 flag.",
+   "api": "https://api.worldbank.org/v2/country/DEU/indicator/NY.GNP.PCAP.KD?date=1984&format=json",
+   "web": "https://data.worldbank.org/indicator/NY.GNP.PCAP.KD?locations=DE",
+   "snapshot_value": 22299.626129066528,
+   "example_cell": {
+    "country": "DEU",
+    "series": "NY.GNP.PCAP.KD",
+    "year": 1984,
+    "cited": 22299.63
+   }
+  },
+  {
+   "id": "RC5",
+   "sev": "HIGH",
+   "attr": "WDI",
+   "title": "Regional and income-group totals below the sum of their own members",
+   "extent": "7,336 aggregate values; 42 aggregates; 75 series (forest and agricultural land, fixed telephone and mobile subscriptions, UN agency flows, OECD DAC aid, neonatal and infant deaths).",
+   "fix": "Aggregate := member sum where all members report; otherwise flagged as a lower-bound violation. Corrections dataset: 2,072 replace, 5,264 flag.",
+   "api": "https://api.worldbank.org/v2/country/AFW/indicator/AG.LND.FRST.K2?date=2020&format=json",
+   "web": "https://data.worldbank.org/indicator/AG.LND.FRST.K2?locations=ZI",
+   "snapshot_value": 1792580.7,
+   "example_cell": {
+    "country": "AFW",
+    "series": "AG.LND.FRST.K2",
+    "year": 2020,
+    "cited": 1792580.7
+   }
+  },
+  {
+   "id": "RC6",
+   "sev": "MEDIUM",
+   "attr": "WDI",
+   "title": "Values that no longer match the current source",
+   "extent": "5 sampled confirmations (Mongolia, Gambia, Aruba, Dominican Republic, Mauritius); 152 economy-level B5 flags in 81 economies; not quantified data-wide.",
+   "fix": "Refresh from the source. Corrections dataset: 18 flag.",
+   "api": "https://api.worldbank.org/v2/country/MUS/indicator/SL.TLF.CACT.MA.NE.ZS?date=1984&format=json",
+   "web": "https://data.worldbank.org/indicator/SL.TLF.CACT.MA.NE.ZS?locations=MU",
+   "snapshot_value": 40.839,
+   "example_cell": {
+    "country": "MUS",
+    "series": "SL.TLF.CACT.MA.NE.ZS",
+    "year": 1984,
+    "cited": 40.839
+   }
+  },
+  {
+   "id": "RC7",
+   "sev": "MEDIUM",
+   "attr": "UPSTREAM",
+   "title": "Impossible values already in the source",
+   "extent": "ILOSTAT 3, UIS 1, WHO GHED 1, AQUASTAT 19 cells (Brunei) + 10 with the same pattern (Maldives, Malta, Namibia).",
+   "fix": "None in WDI; report to the source agencies. Corrections dataset: 43 flag.",
+   "api": "https://api.worldbank.org/v2/country/PRY/indicator/SL.UEM.TOTL.NE.ZS?date=1993&format=json",
+   "web": "https://data.worldbank.org/indicator/SL.UEM.TOTL.NE.ZS?locations=PY",
+   "snapshot_value": 5.062,
+   "example_cell": {
+    "country": "PRY",
+    "series": "SL.UEM.TOTL.NE.ZS",
+    "year": 1993,
+    "cited": 5.062
+   }
+  },
+  {
+   "id": "RC8",
+   "sev": "HIGH",
+   "attr": "WDI vs source",
+   "title": "Bolivia's water withdrawal understated six-fold in 2020–2022",
+   "extent": "Bolivia, 3 years: 3 totals and 6 sector shares.",
+   "fix": "Restore the total from AQUASTAT (≈2.2 km³). Corrections dataset: 9 flag.",
+   "api": "https://api.worldbank.org/v2/country/BOL/indicator/ER.H2O.FWTL.K3?date=2020&format=json",
+   "web": "https://data.worldbank.org/indicator/ER.H2O.FWTL.K3?locations=BO",
+   "snapshot_value": 0.367866474,
+   "example_cell": {
+    "country": "BOL",
+    "series": "ER.H2O.FWTL.K3",
+    "year": 2020,
+    "cited": 0.367866
+   }
+  }
+ ]
+}
