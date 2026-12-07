@@ -9,7 +9,7 @@ Before sending, check each recipient's policy on AI-assisted reports. The option
 
 | # | To | Channel | Covers | Status |
 |---|---|---|---|---|
-| 1 | World Bank WDI team | data@worldbank.org, subject "WDI Website Query" (alternative: the "Contact support" form at https://datahelpdesk.worldbank.org/) | RC1–RC6, RC8 (WDI side) | draft |
+| 1 | World Bank WDI team | data@worldbank.org (listed on the WDI Data Catalog page) | RC1–RC6, RC8 (WDI side) | SENT 2026-12-07 by monitor under the standing user approval, with the standard AI-agent disclosure (replaced the draft's understated disclosure) |
 | 2 | ILOSTAT | contact form at https://ilostat.ilo.org/about/contact/ | RC7 (unemployment by sex) | draft |
 | 3 | UNESCO UIS | uis.datarequests@unesco.org | RC7 (Montenegro out-of-school rate) | draft |
 | 4 | WHO GHED | channel not verified; use the GHED feedback route on https://apps.who.int/nha/database | RC7 (Azerbaijan 2002) | draft |
