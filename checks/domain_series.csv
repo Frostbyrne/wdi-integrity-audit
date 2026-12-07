@@ -1,0 +1,68 @@
+code,name,kind
+AG.LND.AGRI.K2,Agricultural land (sq. km),area
+AG.LND.ARBL.HA,Arable land (hectares),area
+AG.LND.CREL.HA,Land under cereal production (hectares),area
+AG.LND.EL5M.RU.K2,Rural land area where elevation is below 5 meters (sq. km),area
+AG.LND.EL5M.UR.K2,Urban land area where elevation is below 5 meters (sq. km),area
+AG.LND.FRST.K2,Forest area (sq. km),area
+AG.LND.TOTL.K2,Land area (sq. km),area
+AG.LND.TOTL.RU.K2,Rural land area (sq. km),area
+AG.LND.TOTL.UR.K2,Urban land area (sq. km),area
+AG.SRF.TOTL.K2,Surface area (sq. km),area
+IC.BUS.NREG,New businesses registered (number),count
+SE.PRM.ENRL,"Primary education, pupils",count
+SE.PRM.TCHR,"Primary education, teachers",count
+SE.PRM.UNER,"Children out of school, primary",count
+SE.PRM.UNER.FE,"Children out of school, primary, female",count
+SE.PRM.UNER.MA,"Children out of school, primary, male",count
+SE.SEC.ENRL,"Secondary education, pupils",count
+SE.SEC.ENRL.GC,"Secondary education, general pupils",count
+SE.SEC.ENRL.VO,"Secondary education, vocational pupils",count
+SE.SEC.TCHR,"Secondary education, teachers",count
+SE.SEC.TCHR.FE,"Secondary education, teachers, female",count
+SL.TLF.TOTL.IN,"Labor force, total",count
+SM.POP.IDPC,Internally displaced persons (IDPs) by country or territory of asylum / origin,count
+SM.POP.TOTL,"International migrant stock, total",count
+SP.POP.0014.FE.IN,"Population ages 0-14, female",count
+SP.POP.0014.MA.IN,"Population ages 0-14, male",count
+SP.POP.0014.TO,"Population ages 0-14, total",count
+SP.POP.1564.FE.IN,"Population ages 15-64, female",count
+SP.POP.1564.MA.IN,"Population ages 15-64, male",count
+SP.POP.1564.TO,"Population ages 15-64, total",count
+SP.POP.65UP.FE.IN,"Population ages 65 and above, female",count
+SP.POP.65UP.MA.IN,"Population ages 65 and above, male",count
+SP.POP.65UP.TO,"Population ages 65 and above, total",count
+SP.POP.TOTL,"Population, total",count
+SP.POP.TOTL.FE.IN,"Population, female",count
+SP.POP.TOTL.MA.IN,"Population, male",count
+SP.RUR.TOTL,Rural population,count
+SP.URB.TOTL,Urban population,count
+VC.BTL.DETH,Battle-related deaths (number of people),count
+VC.IDP.NWCV,"Internally displaced persons, new displacement associated with conflict and violence (number of cases)",count
+VC.IDP.NWDS,"Internally displaced persons, new displacement associated with disasters (number of cases)",count
+SP.DYN.LE00.FE.IN,"Life expectancy at birth, female (years)",life_expectancy
+SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",life_expectancy
+SP.DYN.LE00.MA.IN,"Life expectancy at birth, male (years)",life_expectancy
+SH.DYN.0509,"Probability of dying among children ages 5-9 years (per 1,000)",per_1000
+SH.DYN.1014,"Probability of dying among adolescents ages 10-14 years (per 1,000)",per_1000
+SH.DYN.1519,"Probability of dying among adolescents ages 15-19 years (per 1,000)",per_1000
+SH.DYN.2024,"Probability of dying among youth ages 20-24 years (per 1,000)",per_1000
+SH.DYN.MORT,"Mortality rate, under-5 (per 1,000 live births)",per_1000
+SH.DYN.MORT.FE,"Mortality rate, under-5, female (per 1,000 live births)",per_1000
+SH.DYN.MORT.MA,"Mortality rate, under-5, male (per 1,000 live births)",per_1000
+SH.DYN.NMRT,"Mortality rate, neonatal (per 1,000 live births)",per_1000
+SH.HIV.INCD.TL.P3,"Incidence of HIV, all (per 1,000 uninfected population)",per_1000
+SH.HIV.INCD.YG.P3,"Incidence of HIV, ages 15-24 (per 1,000 uninfected population ages 15-24)",per_1000
+SH.HIV.INCD.ZS,"Incidence of HIV, ages 15-49 (per 1,000 uninfected population ages 15-49)",per_1000
+SH.MED.BEDS.ZS,"Hospital beds (per 1,000 people)",per_1000
+SH.MED.CMHW.P3,"Community health workers (per 1,000 people)",per_1000
+SH.MED.NUMW.P3,"Nurses and midwives (per 1,000 people)",per_1000
+SH.MED.PHYS.ZS,"Physicians (per 1,000 people)",per_1000
+SH.MLR.INCD.P3,"Incidence of malaria (per 1,000 population at risk)",per_1000
+SP.DYN.AMRT.FE,"Mortality rate, adult, female (per 1,000 female adults)",per_1000
+SP.DYN.AMRT.MA,"Mortality rate, adult, male (per 1,000 male adults)",per_1000
+SP.DYN.CBRT.IN,"Birth rate, crude (per 1,000 people)",per_1000
+SP.DYN.CDRT.IN,"Death rate, crude (per 1,000 people)",per_1000
+SP.DYN.IMRT.FE.IN,"Mortality rate, infant, female (per 1,000 live births)",per_1000
+SP.DYN.IMRT.IN,"Mortality rate, infant (per 1,000 live births)",per_1000
+SP.DYN.IMRT.MA.IN,"Mortality rate, infant, male (per 1,000 live births)",per_1000

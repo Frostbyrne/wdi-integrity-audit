@@ -1,0 +1,31 @@
+A1 5 20
+B1 5 20
+B2 5 20
+B3 5 20
+B4 5 20
+B5 5 20
+C1 5 20
+C2 5 20
+D1 5 20
+D2 5 20
+status check  sample  api_error  changed  reproduced
+0         A1  random          0        0          20
+1         A1     top          0        1           4
+2         B1  random          0        0          20
+3         B1     top          0        0           5
+4         B2  random          0        0          20
+5         B2     top          0        0           5
+6         B3  random          0        0          20
+7         B3     top          0        0           5
+8         B4  random          0        0          20
+9         B4     top          0        0           5
+10        B5  random          1        0          19
+11        B5     top          0        0           5
+12        C1  random          0        0          20
+13        C1     top          0        0           5
+14        C2  random          0        0          20
+15        C2     top          0        0           5
+16        D1  random          0        2          18
+17        D1     top          0        0           5
+18        D2  random          0        0          20
+19        D2     top          0        0           5

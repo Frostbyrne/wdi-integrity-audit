@@ -1,0 +1,30 @@
+family,total,components,relation,posthoc,min_year,max_year,check
+pop_age3_TO,100,SP.POP.0014.TO.ZS;SP.POP.1564.TO.ZS;SP.POP.65UP.TO.ZS,eq,,0,9999,B2
+pop_age3_FE,100,SP.POP.0014.FE.ZS;SP.POP.1564.FE.ZS;SP.POP.65UP.FE.ZS,eq,,0,9999,B2
+pop_age3_MA,100,SP.POP.0014.MA.ZS;SP.POP.1564.MA.ZS;SP.POP.65UP.MA.ZS,eq,,0,9999,B2
+pop_age5y_FE,100,SP.POP.0004.FE.5Y;SP.POP.0509.FE.5Y;SP.POP.1014.FE.5Y;SP.POP.1519.FE.5Y;SP.POP.2024.FE.5Y;SP.POP.2529.FE.5Y;SP.POP.3034.FE.5Y;SP.POP.3539.FE.5Y;SP.POP.4044.FE.5Y;SP.POP.4549.FE.5Y;SP.POP.5054.FE.5Y;SP.POP.5559.FE.5Y;SP.POP.6064.FE.5Y;SP.POP.6569.FE.5Y;SP.POP.7074.FE.5Y;SP.POP.7579.FE.5Y;SP.POP.80UP.FE.5Y,eq,,0,9999,B2
+pop_age5y_MA,100,SP.POP.0004.MA.5Y;SP.POP.0509.MA.5Y;SP.POP.1014.MA.5Y;SP.POP.1519.MA.5Y;SP.POP.2024.MA.5Y;SP.POP.2529.MA.5Y;SP.POP.3034.MA.5Y;SP.POP.3539.MA.5Y;SP.POP.4044.MA.5Y;SP.POP.4549.MA.5Y;SP.POP.5054.MA.5Y;SP.POP.5559.MA.5Y;SP.POP.6064.MA.5Y;SP.POP.6569.MA.5Y;SP.POP.7074.MA.5Y;SP.POP.7579.MA.5Y;SP.POP.80UP.MA.5Y,eq,,0,9999,B2
+pop_sex,100,SP.POP.TOTL.FE.ZS;SP.POP.TOTL.MA.ZS,eq,,0,9999,B2
+urban_rural,100,SP.URB.TOTL.IN.ZS;SP.RUR.TOTL.ZS,eq,,0,9999,B2
+empl_sector_TO,100,SL.AGR.EMPL.ZS;SL.IND.EMPL.ZS;SL.SRV.EMPL.ZS,eq,,0,9999,B2
+empl_status_TO,100,SL.EMP.WORK.ZS;SL.EMP.SELF.ZS,eq,,0,9999,B2
+child_empl_studywork_TO,100,SL.TLF.0714.SW.ZS;SL.TLF.0714.WK.ZS,eq,,0,9999,B2
+child_empl_status_TO,100,SL.FAM.0714.ZS;SL.SLF.0714.ZS;SL.WAG.0714.ZS,le,post-hoc: status shares bounded by 100 (other statuses exist),0,9999,B2
+child_empl_sector_TO,100,SL.AGR.0714.ZS;SL.MNF.0714.ZS;SL.SRV.0714.ZS,le,post-hoc: sector shares bounded by 100 (other sectors exist),0,9999,B2
+empl_sector.FE,100,SL.AGR.EMPL.FE.ZS;SL.IND.EMPL.FE.ZS;SL.SRV.EMPL.FE.ZS,eq,,0,9999,B2
+empl_status.FE,100,SL.EMP.WORK.FE.ZS;SL.EMP.SELF.FE.ZS,eq,,0,9999,B2
+child_empl_studywork.FE,100,SL.TLF.0714.SW.FE.ZS;SL.TLF.0714.WK.FE.ZS,eq,,0,9999,B2
+child_empl_status.FE,100,SL.FAM.0714.FE.ZS;SL.SLF.0714.FE.ZS;SL.WAG.0714.FE.ZS,le,post-hoc: status shares bounded by 100 (other statuses exist),0,9999,B2
+child_empl_sector.FE,100,SL.AGR.0714.FE.ZS;SL.MNF.0714.FE.ZS;SL.SRV.0714.FE.ZS,le,post-hoc: sector shares bounded by 100 (other sectors exist),0,9999,B2
+empl_sector.MA,100,SL.AGR.EMPL.MA.ZS;SL.IND.EMPL.MA.ZS;SL.SRV.EMPL.MA.ZS,eq,,0,9999,B2
+empl_status.MA,100,SL.EMP.WORK.MA.ZS;SL.EMP.SELF.MA.ZS,eq,,0,9999,B2
+child_empl_studywork.MA,100,SL.TLF.0714.SW.MA.ZS;SL.TLF.0714.WK.MA.ZS,eq,,0,9999,B2
+child_empl_status.MA,100,SL.FAM.0714.MA.ZS;SL.SLF.0714.MA.ZS;SL.WAG.0714.MA.ZS,le,post-hoc: status shares bounded by 100 (other statuses exist),0,9999,B2
+child_empl_sector.MA,100,SL.AGR.0714.MA.ZS;SL.MNF.0714.MA.ZS;SL.SRV.0714.MA.ZS,le,post-hoc: sector shares bounded by 100 (other sectors exist),0,9999,B2
+income_quintiles,100,SI.DST.FRST.20;SI.DST.02ND.20;SI.DST.03RD.20;SI.DST.04TH.20;SI.DST.05TH.20,eq,,0,9999,B2
+cause_of_death,100,SH.DTH.COMM.ZS;SH.DTH.INJR.ZS;SH.DTH.NCOM.ZS,eq,,0,2019,B2
+cause_of_death_covid,100,SH.DTH.COMM.ZS;SH.DTH.INJR.ZS;SH.DTH.NCOM.ZS;SH.DTH.OCVD.ZS,eq,,2020,9999,B2
+health_exp_financing,100,SH.XPD.GHED.CH.ZS;SH.XPD.PVTD.CH.ZS;SH.XPD.EHEX.CH.ZS,eq,,0,9999,B2
+elec_sources,100,EG.ELC.COAL.ZS;EG.ELC.NGAS.ZS;EG.ELC.PETR.ZS;EG.ELC.NUCL.ZS;EG.ELC.HYRO.ZS;EG.ELC.RNWX.ZS,le,post-hoc: listed sources bounded by 100 (other sources exist),0,9999,B2
+elec_fossil,EG.ELC.FOSL.ZS,EG.ELC.COAL.ZS;EG.ELC.NGAS.ZS;EG.ELC.PETR.ZS,eq,post-hoc: fossil = coal + gas + oil (definition in series name),0,9999,B2
+oop_in_private,SH.XPD.PVTD.CH.ZS,SH.XPD.OOPC.CH.ZS,le,post-hoc: out-of-pocket is a component of domestic private health expenditure,0,9999,B2

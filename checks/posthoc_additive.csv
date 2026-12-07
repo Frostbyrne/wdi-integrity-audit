@@ -1,0 +1,6 @@
+family,total,components,relation,posthoc,min_year,max_year,check
+pop_age_additivity,SP.POP.TOTL,SP.POP.0014.TO;SP.POP.1564.TO;SP.POP.65UP.TO,eq,post-hoc: age groups sum to total population,0,9999,B1
+pop_age_additivity_FE,SP.POP.TOTL.FE.IN,SP.POP.0014.FE.IN;SP.POP.1564.FE.IN;SP.POP.65UP.FE.IN,eq,post-hoc: age groups sum to total population by sex,0,9999,B1
+pop_age_additivity_MA,SP.POP.TOTL.MA.IN,SP.POP.0014.MA.IN;SP.POP.1564.MA.IN;SP.POP.65UP.MA.IN,eq,post-hoc: age groups sum to total population by sex,0,9999,B1
+sec_pupils,SE.SEC.ENRL,SE.SEC.ENRL.GC;SE.SEC.ENRL.VO,eq,post-hoc: secondary pupils = general + vocational,0,9999,B1
+urban_rural_count,SP.POP.TOTL,SP.URB.TOTL;SP.RUR.TOTL,eq,post-hoc: urban + rural population = total population,0,9999,B1
