@@ -41,6 +41,12 @@ Validation (checks re-run on the corrected data, before → after):
 
 Corrected RNWX values equal IEA, and corrected enrolment totals equal UIS, by construction. RC4 is flag-only: the identity is violated, but an independent plausibility test can't tell which series is wrong, so the implied value is given as evidence, not applied.
 
+## Fix tracker
+
+[![Fix tracker: are the reported errors fixed?](https://img.shields.io/badge/fix%20tracker-weekly%20live%20check-1c5cab)](https://frostbyrne.github.io/agency-fix-tracker/)
+
+The errors confirmed here were reported to the publishing agency. The [Agency Accountability Tracker](https://frostbyrne.github.io/agency-fix-tracker/) re-queries the agency's live API every week and tests mechanically whether each reported error is still present: still wrong, partially fixed, fixed, or regressed. It records the date a fix was first seen and keeps an append-only history. Probes are samples of each issue, so a fixed probe does not mean every affected record is fixed. Issue IDs on the tracker are `WDI-RCnn` for this audit's root causes. Source: [Frostbyrne/agency-fix-tracker](https://github.com/Frostbyrne/agency-fix-tracker).
+
 ## Method
 
 1. **Snapshot.** WDI bulk CSV, database `lastupdated` 2026-11-11, downloaded 2026-12-07 ([data/SNAPSHOT.md](data/SNAPSHOT.md), sha256 recorded).
