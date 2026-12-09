@@ -1,5 +1,7 @@
 # WDI Integrity Audit
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25011716.svg)](https://doi.org/10.5281/zenodo.25011716)
+
 **We checked all 9,053,064 values in the World Bank's World Development Indicators (1,498 series; 217 economies and 48 regional and income aggregates; release of 2026-11-11). We found 8 confirmed root causes of error, verified against the original sources (IEA, UNESCO UIS, ILOSTAT, WHO GHED, FAO AQUASTAT) and the live API. The audit includes a machine-readable corrections dataset.**
 
 **Report:** https://frostbyrne.github.io/wdi-integrity-audit/ · **Corrections:** [corrections/](corrections/) · **Evidence:** [verify/CONFIRMED.md](verify/CONFIRMED.md)
